@@ -1,0 +1,26 @@
+[*]
+[*] GTKWave save file - captura del analizador logico (arranque SPI flash del chip tt_um_femto)
+[*] uso: gtkwave captura_boot.vcd captura_boot.gtkw
+[*]
+[dumpfile] "captura_boot.vcd"
+[timestart] 0
+[size] 1600 600
+[pos] -1 -1
+*-23.000000 1000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] libsigrok.
+[sst_width] 220
+[signals_width] 200
+[sst_expanded] 1
+[sst_vpaned_height] 150
+@c00200
+-SPI FLASH (analizador)
+@29
+libsigrok.CLK
+@28
+libsigrok.CS_N
+libsigrok.MISO
+libsigrok.MOSI
+@1401200
+-SPI FLASH (analizador)
+[pattern_trace] 1
+[pattern_trace] 0
