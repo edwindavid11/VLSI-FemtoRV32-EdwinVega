@@ -1,187 +1,109 @@
-# Proyecto académico VLSI | FemtoRV32
+# VLSI | Diseño digital con FemtoRV32
 
-**Repositorio de evidencias de diseño digital, integración y verificación RTL**  
+### Desarrollo, integración y documentación de módulos RTL
+
 **Universidad Nacional de Colombia**  
-**Compilación y presentación del repositorio:** Edwin David Vega Tatis
+**Repositorio académico presentado por:** Edwin David Vega Tatis
 
-> **Alcance de esta entrega:** este repositorio reúne archivos de código, pruebas, trazas, diagramas e informes asociados al trabajo académico. La presencia de un archivo de prueba o una captura **no equivale por sí sola a una validación exitosa**. El objetivo de esta entrega es permitir la revisión del trabajo documentado y de sus evidencias, no declarar que el sistema completo esté funcional o validado.
+Este repositorio reúne el trabajo académico desarrollado alrededor del procesador **FemtoRV32**, un núcleo de la arquitectura **RISC-V**, y de módulos de diseño digital descritos en **Verilog**. Se conservan fuentes RTL, interfaces de memoria y comunicación SPI, bancos de prueba, trazas de simulación, diagramas y documentos técnicos.
 
-## 1. Resumen
+El propósito de esta entrega es **mostrar el proceso de diseño y las evidencias disponibles**, sin presentar como comprobado el funcionamiento integral del sistema cuando no se cuenta con un resultado verificable.
 
-El repositorio agrupa material de trabajo relacionado con el procesador **FemtoRV32** y con bloques de diseño digital en Verilog. Incluye variantes de módulos de memoria e interfaz SPI, archivos de pruebas, trazas de simulación, configuraciones, documentación y un paquete asociado a un gemelo FPGA. También conserva diseños RTL adicionales, como un multiplicador serial, que se distinguen explícitamente del núcleo del procesador.
+## 1. Objetivo del proyecto
 
-**Propósito:** ofrecer al evaluador una ruta clara para consultar el código disponible, los materiales técnicos y las evidencias existentes, indicando las limitaciones de verificación.
+Explorar y documentar el diseño digital basado en FemtoRV32, considerando:
 
-## 2. Objetivos documentales
+- El estudio y la revisión de módulos RTL del procesador.
+- La comunicación con memorias mediante interfaces SPI.
+- La preparación y revisión de pruebas de simulación.
+- La representación de la arquitectura y los bloques mediante diagramas.
+- La recopilación de avances y limitaciones en informes técnicos.
 
-- Centralizar el material académico disponible en un repositorio accesible.
-- Identificar los bloques RTL y archivos de prueba incluidos.
-- Facilitar la revisión de la arquitectura, las interfaces y el material de simulación.
-- Relacionar cada afirmación con archivos consultables.
-- Diferenciar **material entregado**, **pruebas preparadas** y **resultados demostrados**.
+## 2. Arquitectura y componentes
 
-## 3. Componentes del trabajo
+### Núcleo FemtoRV32
 
-### 3.1 Núcleo FemtoRV32
-
-Los archivos `femto.v` y `femto (1).v` se conservan como versiones disponibles del diseño relacionado con el procesador. Su diferencia funcional, estado de integración y correspondencia con una versión final deben establecerse mediante comparación del código y la memoria técnica; **no se presupone equivalencia ni validación**.
-
-### 3.2 Interfaz SPI y memoria
-
-El material incluye controladores SPI (`Unified_SPI_Controller*.v`), interfaces o modelos de memoria (`MappedSPIRAM*.v`, `MappedSPIFlash.v`, `spiram.v`) y un banco de pruebas identificado para el controlador SPI. La lista permite inspeccionar el diseño y las variantes, pero no implica que todas las versiones deban compilarse juntas.
-
-### 3.3 Pruebas y observación de señales
-
-Se incluyen `tb_Unified_SPI_Controller.v`, `test_integration_isa.py`, archivos de ensamblador `test_ram_load*.S`, así como `captura_boot.vcd` y `captura_boot.gtkw`. Son **insumos de revisión**; la ejecución, los criterios de aceptación y el resultado de cada prueba deben confirmarse con su contenido y registros.
-
-### 3.4 Gemelo FPGA
-
-El paquete `gemelo_fpga.zip` y el documento `informe_gemelo_fpga.pdf` están disponibles para revisar el alcance del trabajo asociado a FPGA. No se afirma implementación física exitosa sin constancia verificable en los informes.
-
-### 3.5 Otros bloques RTL
-
-`top.v` identifica explícitamente un **multiplicador serial por corrimiento y suma (shift-add)**. Los archivos `control.v`, `acc.v`, `comp.v`, `lsr.v` y `rsr.v` se agrupan como material RTL adicional relacionado con ese tipo de diseño. **No debe confundirse `top.v` con el top-level del procesador FemtoRV32.**
-
-## 4. Diagramas y evidencias visuales
-
-Las siguientes imágenes están alojadas en la raíz del repositorio y se muestran como evidencia documental. Sus títulos son descriptivos y no atribuyen resultados de pruebas.
-
-### Vista RTL
-
-![Imagen RTL incluida en el repositorio](RTL.png)
-
-### Diagramas de bloques
-
-![Diagrama de bloques 1](bloques-Page-1.drawio%281%29.png)
-
-![Diagrama de bloques 2](bloques-Page-2.drawio%281%29.png)
-
-![Diagrama de bloques 3](bloques-Page-3.drawio%281%29.png)
-
-![Diagrama de bloques 4](bloques-P%C3%A1gina-4.drawio%281%29.png)
-
-> Si alguna imagen no se visualiza, verificar el nombre exacto del archivo en GitHub, incluidos espacios, tildes y paréntesis. Las imágenes no sustituyen los archivos fuente ni los resultados de simulación.
-
-## 5. Inventario de archivos y ruta de revisión
-
-Los enlaces siguientes apuntan a los archivos de la rama `main`. Los nombres con sufijos `(1)`, `(2)` o `(3)` se conservan como fueron cargados; **no se consideran versiones definitivas** por su numeración.
-
-### Núcleo y módulos relacionados
-
-- [femto.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/femto.v)
-- [femto (1).v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/femto%20%281%29.v)
+El repositorio incluye el archivo [`femto.v`](femto.v) y una [variante conservada](femto%20%281%29.v). Estos archivos permiten examinar el RTL relacionado con el procesador. Su diferencia exacta y su papel en una integración final deben comprobarse antes de seleccionar una versión definitiva.
 
 ### Interfaz SPI y memorias
 
-- [Unified_SPI_Controller.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/Unified_SPI_Controller.v)
-- [Unified_SPI_Controller (1).v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/Unified_SPI_Controller%20%281%29.v)
-- [Unified_SPI_Controller (2).v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/Unified_SPI_Controller%20%282%29.v)
-- [MappedSPIFlash.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/MappedSPIFlash.v)
-- [MappedSPIRAM.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/MappedSPIRAM.v)
-- [MappedSPIRAM (1).v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/MappedSPIRAM%20%281%29.v)
-- [MappedSPIRAM (2).v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/MappedSPIRAM%20%282%29.v)
-- [MappedSPIRAM (3).v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/MappedSPIRAM%20%283%29.v)
-- [spiram.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/spiram.v)
+Se incluyen módulos asociados a comunicación y acceso a memoria:
 
-### Pruebas, trazas y configuración
+| Componente | Función dentro del material de diseño |
+|---|---|
+| [`Unified_SPI_Controller.v`](Unified_SPI_Controller.v) | Controlador de interfaz SPI. |
+| [`MappedSPIRAM.v`](MappedSPIRAM.v) | Módulo asociado al acceso a RAM mediante SPI. |
+| [`MappedSPIFlash.v`](MappedSPIFlash.v) | Módulo asociado al acceso a memoria Flash mediante SPI. |
+| [`spiram.v`](spiram.v) | Material RTL relacionado con memoria SPI RAM. |
 
-- [tb_Unified_SPI_Controller.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/tb_Unified_SPI_Controller.v)
-- [test_integration_isa.py](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/test_integration_isa.py)
-- [test_ram_load.S](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/test_ram_load.S)
-- [test_ram_load (1).S](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/test_ram_load%20%281%29.S)
-- [captura_boot.vcd](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/captura_boot.vcd)
-- [captura_boot.gtkw](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/captura_boot.gtkw)
-- [femto_openram.json](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/femto_openram.json)
+También se conservan variantes de algunos archivos para revisión y comparación; no se supone que todas deban compilarse simultáneamente.
 
-### Gemelo FPGA y documentación
+### Otros ejercicios de diseño digital
 
-- [unified_spi_controller_clean.json](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/unified_spi_controller_clean.json)
-- [gemelo_fpga.zip](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/gemelo_fpga.zip)
-- [informe_gemelo_fpga.pdf](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/informe_gemelo_fpga.pdf)
-- [Manual_Libreria_Verificacion_femto_UN.pdf](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/Manual_Libreria_Verificacion_femto_UN.pdf)
-- [Memoria_Semestral_VLSI_Edwin_Vega.pdf](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/Memoria_Semestral_VLSI_Edwin_Vega.pdf)
+El repositorio contiene un diseño de **multiplicador serial** y sus bloques RTL relacionados, entre ellos `top.v`, `control.v`, `acc.v`, `comp.v`, `lsr.v` y `rsr.v`. Este ejercicio se presenta **separado del núcleo FemtoRV32**: `top.v` no debe interpretarse automáticamente como el módulo superior del procesador.
 
-### Ejercicios o diseños RTL adicionales
+## 3. Diagramas del trabajo
 
-- [top.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/top.v)
-- [control.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/control.v)
-- [acc.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/acc.v)
-- [comp.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/comp.v)
-- [lsr.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/lsr.v)
-- [rsr.v](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/rsr.v)
+La siguiente imagen forma parte del material gráfico incluido en el repositorio:
 
-### Diagramas
+![Representación RTL del trabajo académico](RTL.png)
 
-- [RTL.png](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/RTL.png)
-- [bloques-Page-1.drawio(1).png](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/bloques-Page-1.drawio%281%29.png)
-- [bloques-Page-2.drawio(1).png](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/bloques-Page-2.drawio%281%29.png)
-- [bloques-Page-3.drawio(1).png](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/bloques-Page-3.drawio%281%29.png)
+Se conservan, además, diagramas de bloques en archivos `bloques-Page-*.png` y `bloques-Página-4*.png`. Su interpretación debe contrastarse con los módulos correspondientes y con la memoria técnica; no se les asigna aquí una arquitectura específica sin esa verificación.
 
-### Material complementario
+## 4. Simulación y verificación
 
-- [bloques-Página-4.drawio(1).png](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/bloques-P%C3%A1gina-4.drawio%281%29.png)
-- [test.7z](https://github.com/edwindavid11/VLSI-FemtoRV32-EdwinVega/blob/main/test.7z)
+Durante el trabajo se reunieron recursos para observar y comprobar comportamientos de los diseños:
 
-### Otros recursos
+- **Banco de pruebas SPI:** [`tb_Unified_SPI_Controller.v`](tb_Unified_SPI_Controller.v).
+- **Prueba de integración/ISA:** [`test_integration_isa.py`](test_integration_isa.py).
+- **Pruebas de carga de RAM:** [`test_ram_load.S`](test_ram_load.S).
+- **Trazas de señales:** [`captura_boot.vcd`](captura_boot.vcd) y [`captura_boot.gtkw`](captura_boot.gtkw), para revisión con un visor compatible.
 
-- Carpeta [`assets`](assets/) con material complementario. Se recomienda inspeccionar su contenido antes de citar imágenes o resultados específicos.
-- Documento de memoria semestral: referencia principal para contextualizar objetivos, actividades y conclusiones, sujeto a revisión de su contenido.
+**Alcance de la evidencia:** estos archivos muestran que existen recursos de prueba y observación. El resultado de cada simulación, su configuración y sus criterios de aceptación deben confirmarse mediante ejecución o registros técnicos; este README no los declara aprobados.
 
-## 6. Estado de las evidencias
+## 5. Trabajo asociado a FPGA
 
-| Elemento | Evidencia disponible | Qué puede concluirse |
-|---|---|---|
-| Archivos RTL | Fuentes `.v` | Existe material de diseño para inspección; no prueba compilación ni operación correcta. |
-| Banco de pruebas SPI | `tb_Unified_SPI_Controller.v` | Existe un banco de pruebas; no se ha acreditado aquí su resultado. |
-| Pruebas ISA/carga de RAM | `test_integration_isa.py`, `test_ram_load*.S` | Existen insumos de prueba; faltan resultados reproducibles y criterios de aprobación. |
-| Trazas de arranque | `captura_boot.vcd`, `captura_boot.gtkw` | Hay archivos de visualización de señales; su interpretación requiere abrirlos. |
-| Diagramas | `RTL.png`, `bloques-*.png` | Existen representaciones gráficas; deben contrastarse con el código. |
-| Gemelo FPGA | ZIP e informe PDF | Existe documentación/paquete; el estado funcional debe verificarse en el informe. |
-| Síntesis/configuración | Archivos JSON | Hay artefactos de configuración; no se reportan métricas de área, potencia ni temporización como verificadas. |
+Se dispone de un [paquete de archivos del gemelo FPGA](gemelo_fpga.zip) y del [informe del gemelo FPGA](informe_gemelo_fpga.pdf). Estos materiales permiten consultar esa línea de trabajo. La validación en simulación y una eventual implementación física deben distinguirse según lo documentado en el informe.
 
-**Estado global de validación:** no determinado en este README. Se requiere contrastar cada evidencia con su resultado real antes de calificarla como satisfactoria.
+## 6. Documentación principal
 
-## 7. Cómo revisar el material
+Para una revisión académica se recomienda consultar los documentos en este orden:
 
-1. Leer primero la memoria semestral y el informe del gemelo FPGA para identificar el alcance declarado.
-2. Inspeccionar `femto.v` y sus variantes, diferenciando el núcleo de los módulos periféricos.
-3. Revisar el controlador SPI y el banco de pruebas correspondiente.
-4. Abrir las trazas `.vcd` con un visor compatible y utilizar `.gtkw` si corresponde a la misma captura.
-5. Contrastar los diagramas con los módulos y conexiones del código.
-6. Revisar los resultados y limitaciones consignados en los informes antes de emitir una conclusión técnica.
+1. **[Memoria semestral del proyecto](Memoria_Semestral_VLSI_Edwin_Vega.pdf):** contexto general y registro académico del trabajo.
+2. **[Informe del gemelo FPGA](informe_gemelo_fpga.pdf):** documentación específica del desarrollo relacionado con FPGA.
+3. **[Manual de librería y verificación Femto](Manual_Libreria_Verificacion_femto_UN.pdf):** material de referencia para revisar el entorno de verificación.
 
-### Reproducción de simulaciones
+Los archivos fuente, imágenes y pruebas permanecen disponibles en la raíz del repositorio y en la carpeta `assets`.
 
-**No se proporciona un comando universal de compilación o simulación** porque el repositorio contiene variantes de archivos y distintos diseños, y no se ha identificado una configuración única validada. Antes de ejecutar:
+## 7. Resultados y estado de la entrega
 
-- Seleccionar el módulo superior correcto para **cada** diseño.
-- Identificar dependencias y evitar compilar simultáneamente variantes con nombres de módulo duplicados.
-- Revisar parámetros, memorias de inicialización, rutas de archivos y herramientas requeridas.
-- Ejecutar los bancos de pruebas pertinentes y conservar consola, trazas y criterios de aprobación.
+**Material disponible para revisión:**
 
-Esto evita presentar instrucciones no comprobadas como si fueran reproducibles.
+- Fuentes RTL del procesador y módulos asociados.
+- Variantes de controladores SPI y memorias.
+- Bancos de prueba, programas de prueba y trazas de señales.
+- Diagramas y documentos técnicos.
+- Material del gemelo FPGA.
 
-## 8. Alcance y limitaciones
+**Aspectos que requieren comprobación adicional:**
 
-- Este repositorio funciona como **entrega documental y de evidencias del trabajo académico**.
-- No se declara funcionamiento integral del FemtoRV32, cumplimiento completo de ISA, éxito de simulación, síntesis cerrada ni implementación física sin soporte verificable.
-- No se atribuye la autoría individual de todos los módulos o imágenes a una sola persona. Los archivos se presentan como material del trabajo académico reunido para revisión.
-- Los duplicados y variantes se conservan por trazabilidad; conviene depurarlos únicamente después de identificar sus diferencias.
-- Los informes y el código son las fuentes para precisar logros, dificultades y trabajo pendiente.
+- Identificar qué variantes corresponden a la integración que se desea evaluar.
+- Asociar cada prueba con su resultado observable y criterio de aprobación.
+- Verificar la correspondencia entre diagramas y código.
+- Precisar, a partir de los informes, qué resultados se obtuvieron en FPGA.
 
-## 9. Aspectos por verificar durante la evaluación
+Por ello, esta entrega **documenta el trabajo realizado y sus evidencias**, pero no afirma una validación completa del procesador o de todos los módulos.
 
-- [ ] Confirmar la versión del núcleo y el módulo superior usado en integración.
-- [ ] Relacionar cada prueba con un resultado, fecha, herramienta y criterio de aprobación.
-- [ ] Identificar diferencias entre variantes SPI y RAM.
-- [ ] Verificar que los diagramas correspondan a la implementación documentada.
-- [ ] Confirmar alcance y evidencias del gemelo FPGA.
-- [ ] Documentar herramientas/versiones y comandos reproducibles cuando estén disponibles.
-- [ ] Confirmar autores y contribuciones del equipo según la documentación académica.
+## 8. Conclusiones
 
-## 10. Conclusión
+El trabajo reúne elementos fundamentales de un flujo de diseño digital: descripción RTL, componentes de comunicación y memoria, preparación de pruebas, observación de señales y documentación técnica. La recopilación permite seguir el proceso de desarrollo, comparar variantes y reconocer qué aspectos están respaldados por archivos disponibles y cuáles necesitan una validación adicional.
 
-La entrega permite revisar de forma centralizada el material RTL, los recursos de simulación, los diagramas y los informes relacionados con el proyecto académico FemtoRV32 y otros ejercicios de diseño digital. Su principal valor es la **trazabilidad de lo trabajado**. Cualquier afirmación adicional sobre funcionamiento, rendimiento o cumplimiento deberá respaldarse con resultados verificables.
+El repositorio se presenta como **soporte de revisión académica del proceso y sus avances**, no como certificación de funcionamiento de un sistema completo.
+
+---
+
+**Nota:** los archivos se presentan como evidencias del trabajo académico. La autoría y las contribuciones individuales de cada componente deben verificarse con la documentación correspondiente.
+
 
 ---
 
